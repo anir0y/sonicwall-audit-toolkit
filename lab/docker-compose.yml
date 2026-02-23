@@ -1,0 +1,37 @@
+version: "3.8"
+
+services:
+  # CVE-2021-20038: SMA100 SSLVPN Stack Buffer Overflow → RCE
+  sonicwall-sma100:
+    build:
+      context: ./cve-2021-20038
+      dockerfile: Dockerfile
+    container_name: sonicwall-sma100
+    platform: linux/amd64
+    privileged: true  # Required to disable ASLR
+    cap_add:
+      - SYS_PTRACE      # Required for GDB debugging
+    security_opt:
+      - seccomp=unconfined  # Allow ptrace
+    ports:
+      - "8443:443"   # HTTPS management
+      - "8081:80"    # HTTP management
+    networks:
+      - sonicwall-lab
+    restart: unless-stopped
+
+  # CVE-2024-53704: SSLVPN Authentication Bypass via Cookie Forgery
+  sonicwall-sslvpn:
+    build:
+      context: ./cve-2024-53704
+      dockerfile: Dockerfile
+    container_name: sonicwall-sslvpn
+    ports:
+      - "4433:4433"  # HTTPS SSLVPN
+    networks:
+      - sonicwall-lab
+    restart: unless-stopped
+
+networks:
+  sonicwall-lab:
+    driver: bridge

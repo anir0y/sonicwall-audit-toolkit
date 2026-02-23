@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.egg-info/
+dist/
+build/
+
+# Generated reports (contain target-specific data)
+reports/*.json
+reports/*.txt
+!reports/.gitkeep
+
+# TLS certs generated at build time
+lab/cve-2021-20038/certs/server.*
+lab/cve-2024-53704/certs/server.*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store

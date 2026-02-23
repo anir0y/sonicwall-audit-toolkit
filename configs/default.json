@@ -1,0 +1,30 @@
+{
+  "timeout": 10,
+  "modules": ["ssl", "cve", "auth", "web"],
+  "ssl": {
+    "check_protocols": true,
+    "check_ciphers": true,
+    "check_certificate": true,
+    "check_hsts": true
+  },
+  "cve": {
+    "fingerprint": true,
+    "check_all_cves": true
+  },
+  "auth": {
+    "check_defaults": true,
+    "max_login_attempts": 3,
+    "rate_limit_delay_ms": 300
+  },
+  "web": {
+    "check_methods": true,
+    "check_headers": true,
+    "check_disclosure": true,
+    "check_errors": true,
+    "check_api": true
+  },
+  "report": {
+    "format": "both",
+    "output_dir": "reports"
+  }
+}
